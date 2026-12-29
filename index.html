@@ -4,51 +4,172 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101010">
-<meta name="description" content="MarketingPro: ferramentas gratuitas para criar conteúdo, organizar publicações e planejar ações de marketing.">
-<title>MarketingPro 2.0 — Seu marketing, mais organizado</title>
+<meta name="description" content="MarketingPro 2.1 — ferramentas para criar conteúdo, organizar publicações e planejar ações de marketing.">
+<title>MarketingPro 2.1 — Seu marketing, mais organizado</title>
 <style>
-:root{--bg:#101010;--panel:#191919;--panel2:#222;--gold:#d9b45b;--gold2:#f1d58d;--text:#f5f1e8;--muted:#aaa397;--line:#39352c;--green:#8dc6a0;--red:#df8b83}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,Arial,sans-serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
-header{border-bottom:1px solid var(--line);padding:14px max(20px,calc((100% - 1220px)/2));display:flex;align-items:center;justify-content:space-between;background:#141414;position:sticky;top:0;z-index:5}
-.brand{font-weight:850;font-size:21px;letter-spacing:.3px}.brand b{color:var(--gold)}.tag{font-size:11px;color:var(--gold);border:1px solid #66552f;padding:4px 9px;border-radius:20px}
-.wrap{max-width:1220px;margin:auto;padding:25px 20px 60px}.hero{padding:20px 0 24px}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(29px,5vw,43px);line-height:1.1;margin:10px 0}.hero p{color:var(--muted);max-width:680px;margin:0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 20px}.stat{background:linear-gradient(145deg,#1d1b17,#171717);border:1px solid var(--line);border-radius:13px;padding:13px 15px}.stat strong{display:block;color:var(--gold2);font-size:21px}.stat span{color:var(--muted);font-size:12px}
-.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px}.nav,.workspace{background:var(--panel);border:1px solid var(--line);border-radius:16px}.nav{padding:12px;height:max-content;position:sticky;top:82px}.nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;color:#c9c2b5;border:0;padding:11px;border-radius:10px;margin:2px 0}.nav button.active,.nav button:hover{background:#30291c;color:var(--gold2)}.nav small{display:block;color:var(--muted);font-size:11px;margin:10px 10px 5px}
-.workspace{padding:24px;min-height:500px;min-width:0}.toolhead{display:flex;justify-content:space-between;gap:10px;align-items:start;margin-bottom:20px}.toolhead h2{margin:0;font-size:23px}.toolhead p{margin:5px 0;color:var(--muted)}.pill{color:var(--gold);font-size:11px;border:1px solid var(--line);border-radius:20px;padding:5px 9px;white-space:nowrap}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field.full{grid-column:1/-1}label{color:#d8d0c2;font-size:13px;font-weight:650}input,textarea,select{width:100%;background:#101010;color:var(--text);border:1px solid #484238;border-radius:9px;padding:11px 12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 2px #d9b45b1c}textarea{min-height:100px;resize:vertical}select option{background:#171717}
-.primary{background:linear-gradient(135deg,#f0d58c,#bd9140);color:#17130b;border:0;border-radius:9px;padding:11px 16px;font-weight:800}.secondary{background:#28251f;color:var(--gold2);border:1px solid #66552f;border-radius:9px;padding:10px 13px}.danger{background:#2a1917;color:#f0aaa1;border:1px solid #68413b;border-radius:8px;padding:7px 10px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.result{margin-top:20px;border:1px solid #5b4b2c;background:#211d15;border-radius:12px;padding:16px;display:none}.result.show{display:block}.resulttop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;color:var(--gold2);font-weight:700}.resulttext{white-space:pre-wrap;color:#f3eee3;overflow-wrap:anywhere}.hint{color:var(--muted);font-size:12px;margin-top:12px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mini{background:#141414;border:1px solid var(--line);border-radius:12px;padding:14px}.mini h3{margin:0 0 6px;color:var(--gold2);font-size:15px}.mini p{margin:0;color:var(--muted);font-size:13px}
-.tasklist{display:grid;gap:9px;margin-top:16px}.task{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#141414;border:1px solid var(--line);padding:12px;border-radius:9px}.task.done .taskname{text-decoration:line-through;color:var(--muted)}.taskname{font-weight:650}.task small{color:var(--muted);display:block}.taskbuttons{display:flex;gap:6px;flex-shrink:0}.taskbuttons button{background:transparent;color:#d5a65a;border:1px solid #66552f;border-radius:7px;padding:6px 9px}.taskfilters{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.taskfilters button{background:#141414;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:6px 11px;font-size:12px}.taskfilters button.active{color:var(--gold2);border-color:#806b3b;background:#30291c}
-.empty{color:var(--muted);background:#141414;border:1px dashed var(--line);padding:18px;border-radius:10px;text-align:center}.notice{border:1px solid #66552f;background:#211d15;color:#dfd1ad;padding:11px 13px;border-radius:9px;font-size:12px;margin-top:14px}
-footer{text-align:center;color:#797368;font-size:12px;margin-top:26px}
-@media(max-width:780px){.layout{grid-template-columns:1fr}.nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.nav small{grid-column:1/-1}.workspace{padding:17px}.formgrid,.cards{grid-template-columns:1fr}.field.full{grid-column:auto}header{padding:13px 18px}.stats{gap:8px}.stat{padding:10px}.stat strong{font-size:18px}}
-@media(max-width:420px){.tag{font-size:9px}.brand{font-size:18px}.nav button{font-size:12px;padding:9px 7px}.task{align-items:flex-start;flex-direction:column}.taskbuttons{width:100%}}
+
+:root{
+  color-scheme:dark;
+  --bg:#090909;--panel:#121212;--panel2:#191919;--panel3:#201c14;
+  --gold:#d7b568;--gold2:#f3dda5;--gold3:#9b7939;
+  --text:#f6f1e6;--muted:#a69f92;--line:#302b21;
+  --green:#8bc6a0;--red:#df8b83;--radius:18px;
+  --shadow:0 18px 55px rgba(0,0,0,.28)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;
+  background:radial-gradient(ellipse at 15% -10%,rgba(178,139,63,.15),transparent 36%),
+             radial-gradient(ellipse at 95% 35%,rgba(128,95,35,.07),transparent 32%),var(--bg);
+  color:var(--text);font:15px/1.6 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(10,10,10,.88);backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(215,181,104,.18)
+}
+.topbar{max-width:1440px;margin:auto;padding:15px 28px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-weight:900;font-size:22px;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+.brand .crown{color:var(--gold);font-size:25px;text-shadow:0 0 20px #d7b56855}
+.brand b{color:var(--gold2)}
+.version{font-size:10px;letter-spacing:1.4px;color:var(--gold2);border:1px solid #705b30;border-radius:30px;padding:6px 11px;background:#211b10;white-space:nowrap}
+.wrap{max-width:1440px;margin:auto;padding:30px 28px 60px}
+.hero{padding:12px 0 25px}
+.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--gold);font-weight:850;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,4.5vw,49px);line-height:1.08;letter-spacing:-1.6px;margin:10px 0}
+.hero h1 span{color:var(--gold2);text-shadow:0 4px 30px #d7b56822}
+.hero p{max-width:700px;color:var(--muted);margin:0;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 22px}
+.stat{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1c1912,#121212 72%);
+  border:1px solid var(--line);border-radius:15px;padding:17px 19px;
+  box-shadow:var(--shadow)
+}
+.stat:after{content:"";position:absolute;width:90px;height:90px;right:-35px;top:-40px;border-radius:50%;border:1px solid #d7b56825}
+.stat strong{display:block;color:var(--gold2);font-size:27px;line-height:1.2;letter-spacing:-.5px}
+.stat span{font-size:11px;color:var(--muted);letter-spacing:.2px}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+.nav,.workspace{background:linear-gradient(160deg,#151515,#101010);border:1px solid var(--line);border-radius:var(--radius);min-width:0;box-shadow:var(--shadow)}
+.nav{padding:14px;position:sticky;top:83px}
+.nav-label{display:block;color:#8f8778;font-size:9px;letter-spacing:1.8px;font-weight:850;padding:10px 11px 12px}
+.nav button{
+  width:100%;display:flex;align-items:center;gap:11px;text-align:left;
+  background:transparent;color:#c8c0b2;border:1px solid transparent;
+  border-radius:11px;padding:12px 11px;margin:3px 0;font-size:12px;
+  transition:background .2s,border-color .2s,color .2s,transform .2s
+}
+.nav button:hover{background:#211d15;color:var(--gold2);transform:translateX(2px)}
+.nav button.active{background:linear-gradient(100deg,#302718,#211c13);border-color:#5c4928;color:var(--gold2);box-shadow:inset 3px 0 0 var(--gold)}
+.nav .ico{width:23px;text-align:center;font-size:17px;color:var(--gold)}
+.workspace{padding:28px;min-height:600px;background:linear-gradient(145deg,rgba(28,26,22,.98),rgba(16,16,16,.98))}
+.welcome-strip{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:15px 17px;border:1px solid #514226;
+  background:linear-gradient(100deg,#272114,#19160f);border-radius:13px;margin-bottom:23px
+}
+.welcome-strip strong{color:var(--gold2);font-size:13px}
+.welcome-strip span{font-size:11px;color:var(--muted)}
+.toolhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:23px}
+.toolhead h2{font-size:25px;line-height:1.2;margin:0;letter-spacing:-.5px}
+.toolhead p{margin:7px 0 0;color:var(--muted);font-size:12px}
+.pill{border:1px solid #5d4b2b;border-radius:30px;padding:6px 10px;color:var(--gold2);font-size:9px;white-space:nowrap;letter-spacing:1px;background:#211b10}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-size:11px;font-weight:750;color:#e2d8c6;letter-spacing:.2px}
+input,textarea,select{
+  width:100%;background:#0d0d0d;color:var(--text);border:1px solid #403a2e;
+  border-radius:10px;padding:12px 13px;outline:none;min-width:0;transition:border-color .2s,box-shadow .2s
+}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b45d18}
+textarea{min-height:112px;resize:vertical}
+select option{background:#171718}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{border-radius:10px;padding:11px 17px;font-weight:800;font-size:12px;border:1px solid transparent;transition:filter .2s,transform .2s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.primary{background:linear-gradient(135deg,#f5e2ae,#c39a4d);color:#19150d;box-shadow:0 7px 20px #b18a3b25}
+.secondary{background:#292319;color:var(--gold2);border-color:#66552f}
+.quiet{background:transparent;border-color:var(--line);color:var(--muted)}
+.danger{background:#2a1917;color:#f0aaa1;border-color:#68413b}
+.result{display:none;margin-top:22px;border:1px solid #6c5830;background:linear-gradient(145deg,#252014,#171614);border-radius:14px;padding:18px;box-shadow:0 12px 30px #0003}
+.result.show{display:block}
+.resulttop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.resulttop strong{font-size:11px;color:var(--gold2);letter-spacing:1.2px}
+.resulttext{white-space:pre-wrap;overflow-wrap:anywhere;color:#f4efe4;font-size:13px;line-height:1.8}
+.hint{font-size:10px;color:#8f887b;margin-top:15px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:20px}
+.mini{padding:16px;border:1px solid var(--line);border-radius:13px;background:#131313}
+.mini h3{font-size:13px;color:var(--gold2);margin:0 0 5px}
+.mini p{font-size:11px;color:var(--muted);margin:0}
+.taskfilters{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.filter{border:1px solid var(--line);border-radius:30px;background:#141414;color:var(--muted);padding:7px 13px;font-size:10px}
+.filter.active{border-color:#806b3b;color:var(--gold2);background:#30291c}
+.tasklist{display:grid;gap:10px;margin-top:13px}
+.task{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#131313;border:1px solid var(--line);padding:14px;border-radius:11px}
+.task.done .taskname{text-decoration:line-through;color:var(--muted)}
+.taskname{font-size:12px;font-weight:750}
+.task small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.taskbuttons{display:flex;gap:7px;flex-shrink:0}
+.taskbuttons button{background:#211c13;color:var(--gold2);border:1px solid #66552f;border-radius:8px;padding:7px 10px;font-size:10px}
+.empty{padding:23px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:11px;background:#131313;font-size:12px}
+.notice{padding:13px 15px;border:1px solid #5a492b;background:#211d15;color:#dfd1ad;border-radius:11px;font-size:10px;margin-top:18px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:20px}
+.dash-card{padding:17px;background:linear-gradient(145deg,#1b1914,#121212);border:1px solid var(--line);border-radius:13px}
+.dash-card strong{display:block;color:var(--gold2);font-size:24px}
+.dash-card span{color:var(--muted);font-size:10px}
+.dash-card h3{font-size:12px;margin:0 0 7px;color:#ded5c5}
+.quicklinks{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.quicklinks button{background:#292319;color:var(--gold2);border:1px solid #66552f;border-radius:9px;padding:9px 12px;font-size:10px}
+footer{text-align:center;color:#777168;font-size:10px;margin-top:30px}
+.footer-note{max-width:720px;margin:7px auto 0;line-height:1.6}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+  .nav-label{grid-column:1/-1}
+  .workspace{padding:23px}
+}
+@media(max-width:560px){
+  .topbar{padding:13px 16px}.wrap{padding:21px 14px 42px}
+  .hero{padding-top:8px}.hero h1{font-size:34px}
+  .stats{gap:7px}.stat{padding:11px 10px}.stat strong{font-size:20px}.stat span{font-size:9px}
+  .nav{padding:9px;gap:1px}.nav button{font-size:10px;padding:10px 7px;gap:6px}.nav .ico{width:18px;font-size:14px}
+  .workspace{padding:16px}.toolhead h2{font-size:21px}
+  .formgrid,.cards,.dashboard-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .task{align-items:flex-start;flex-direction:column}.taskbuttons{width:100%}.taskbuttons button{flex:1}
+  .welcome-strip{align-items:flex-start;flex-direction:column;gap:3px}
+  .version{font-size:8px;padding:5px 8px}.brand{font-size:19px}
+  .resulttop{align-items:flex-start;flex-direction:column}
+}
+
 </style>
 </head>
 <body>
-<header><div class="brand">♛ <b>Marketing</b>Pro</div><span class="tag">VERSÃO 2.0 • GRATUITA</span></header>
+<header><div class="topbar"><div class="brand"><span class="crown">♛</span> <b>Marketing</b>Pro</div><span class="version">♛ VERSÃO 2.1 • BETA</span></div></header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">CENTRAL DE MARKETING DIGITAL</div><h1>Seu marketing.<br><span style="color:var(--gold2)">Mais organizado.</span></h1><p>Crie conteúdos melhores, organize suas publicações e planeje suas ações de divulgação em um só lugar.</p></section>
+<section class="hero"><div class="eyebrow">Seu espaço profissional de marketing digital</div><h1>Seu marketing.<br><span>Mais organizado.</span></h1><p>Crie conteúdos, organize suas publicações e planeje suas ações de divulgação em um só lugar.</p></section>
 <section class="stats" aria-label="Resumo do planejamento">
- <div class="stat"><strong id="statTotal">0</strong><span>Publicações planejadas</span></div>
- <div class="stat"><strong id="statDone">0</strong><span>Publicações concluídas</span></div>
- <div class="stat"><strong id="statPending">0</strong><span>Publicações pendentes</span></div>
+<div class="stat"><strong id="statTotal">0</strong><span>Publicações planejadas</span></div><div class="stat"><strong id="statDone">0</strong><span>Publicações concluídas</span></div><div class="stat"><strong id="statPending">0</strong><span>Publicações pendentes</span></div>
 </section>
 <div class="layout">
-<nav class="nav" id="nav" aria-label="Ferramentas">
-<small>SUAS FERRAMENTAS</small>
-<button class="active" data-tool="caption">✍️ Gerador de legendas</button>
-<button data-tool="ideas">🎬 Ideias para Reels/TikTok</button>
-<button data-tool="titles">✦ Criador de títulos</button>
-<button data-tool="calendar">▦ Calendário de conteúdo</button>
-<button data-tool="product">▣ Descrições de produtos</button>
-<button data-tool="sales">↗ Planejador de vendas</button>
-<button data-tool="strategy">◎ Estratégias de marketing</button>
+<nav class="nav" id="nav" aria-label="Navegação principal">
+<span class="nav-label">SEU ESPAÇO DE TRABALHO</span>
+<button class="active" data-tool="home"><span class="ico">⌂</span> Visão geral</button>
+<button data-tool="caption"><span class="ico">✍</span> Gerador de legendas</button>
+<button data-tool="ideas"><span class="ico">▶</span> Ideias para Reels/TikTok</button>
+<button data-tool="titles"><span class="ico">✦</span> Criador de títulos</button>
+<button data-tool="calendar"><span class="ico">▦</span> Calendário de conteúdo</button>
+<button data-tool="product"><span class="ico">▣</span> Descrições de produtos</button>
+<button data-tool="sales"><span class="ico">↗</span> Planejador de vendas</button>
+<button data-tool="strategy"><span class="ico">◎</span> Estratégias de marketing</button>
 </nav>
 <section class="workspace" id="workspace" aria-live="polite"></section>
 </div>
-<footer>MarketingPro • Ferramentas de apoio. Revise e adapte os resultados antes de publicar.</footer>
+<footer>♛ MarketingPro 2.1 • Ferramentas de apoio ao planejamento de marketing.<div class="footer-note">Revise e adapte os resultados antes de publicar. Os dados do calendário ficam armazenados somente neste navegador.</div></footer>
 </main>
 <script>
 'use strict';
@@ -57,77 +178,390 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const field=(label,id,placeholder='',full=false,type='text')=>`<div class="field ${full?'full':''}"><label for="${id}">${label}</label><input type="${type}" id="${id}" placeholder="${esc(placeholder)}"></div>`;
 const area=(label,id,placeholder,full=true)=>`<div class="field ${full?'full':''}"><label for="${id}">${label}</label><textarea id="${id}" placeholder="${esc(placeholder)}"></textarea></div>`;
 const select=(label,id,opts)=>`<div class="field"><label for="${id}">${label}</label><select id="${id}">${opts.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></div>`;
-function shell(title,desc,form,button='Gerar resultado'){return `<div class="toolhead"><div><h2>${title}</h2><p>${desc}</p></div><span class="pill">FERRAMENTA</span></div>${form}<div class="actions"><button class="primary" id="generate">${button}</button><button class="secondary" id="clear" type="button">Limpar</button></div><div class="result" id="result"><div class="resulttop"><span>Seu resultado</span><button class="secondary" id="copy" type="button">Copiar</button></div><div class="resulttext" id="resulttext"></div></div><div class="hint">Dica: informe detalhes reais e revise o resultado antes de publicar.</div>`}
-const templates={
-caption:{title:'Gerador de legendas',desc:'Crie legendas com abertura, mensagem principal e chamada para ação.',form:`<div class="formgrid">${field('Assunto ou produto','topic','Ex.: e-book de organização financeira')}${select('Tom da comunicação','tone',['Profissional','Descontraído','Educativo','Inspirador','Direto e persuasivo'])}${select('Objetivo','goal',['Gerar comentários','Apresentar um produto','Ensinar algo','Atrair seguidores','Levar para o link da bio'])}${field('Público','aud','Ex.: pessoas que estão começando')}${area('Benefícios, características e informações','details','O que a pessoa vai aprender? Quais características são confirmadas?')}</div>`,run:()=>{
-let t=v('topic'),tone=v('tone'),g=v('goal'),a=v('aud')||'pessoas interessadas no assunto',d=v('details');if(!t)return 'Preencha o assunto ou produto.';
-let open={'Profissional':`Conheça melhor ${t}.`,'Descontraído':`Vamos falar sobre ${t}?`,'Educativo':`Quer entender melhor ${t}? Comece por aqui.`,'Inspirador':`Todo aprendizado começa com um primeiro passo. Hoje, o assunto é ${t}.`,'Direto e persuasivo':`Está buscando informações sobre ${t}? Veja isto.`}[tone];
-let body=d?`\n\n${d}`:`\n\nNeste conteúdo, você vai encontrar informações para entender melhor o tema e avaliar quais ideias fazem sentido para sua realidade.`;
-let cta={'Gerar comentários':'Qual é sua maior dúvida sobre esse assunto? Conte nos comentários.','Apresentar um produto':'Quer conhecer melhor? Confira a descrição, os detalhes e as condições antes de decidir.','Ensinar algo':'Salve esta publicação para consultar quando precisar.','Atrair seguidores':'Siga o perfil para acompanhar novos conteúdos e dicas sobre o tema.','Levar para o link da bio':'Acesse o link da bio para conferir mais informações.'}[g];
-let tags=t.toLowerCase().split(/\\s+/).filter(x=>x.length>3).slice(0,2).map(x=>'#'+x.replace(/[^\\p{L}\\p{N}]/gu,''));return `${open}${body}\n\n${cta}\n\n${[...new Set(['#MarketingDigital','#ConteudoDigital','#Dicas',...tags])].join(' ')}`}},
-ideas:{title:'Ideias para Reels e TikTok',desc:'Gere pautas com gancho, cenas, fala e chamada para ação.',form:`<div class="formgrid">${field('Nicho ou tema','niche','Ex.: finanças pessoais')}${select('Formato','format',['Dica rápida','Tutorial','Mitos e verdades','Bastidores','Lista de dicas','Pergunta e resposta'])}${field('Público','people','Ex.: iniciantes')}${select('Quantidade','qty',['3','5','7'])}${area('Produto ou ponto que deseja destacar','ideaDetails','Opcional: descreva uma oferta, experiência ou informação')}</div>`,run:()=>{
-let n=v('niche'),p=v('people')||'quem está começando',f=v('format'),d=v('ideaDetails');if(!n)return 'Informe seu nicho ou tema.';
-let sets={
-'Dica rápida':[['Um erro comum em [tema]','Você já fez isso? Hoje vou mostrar um ajuste simples.','Apresente o erro e demonstre uma alternativa.'],['Uma dica para começar em [tema]','Se você é iniciante, comece por esta ideia.','Explique um passo prático e realista.'],['O que observar antes de tentar [tema]','Antes de começar, confira estes pontos.','Mostre três pontos em texto na tela.'],['Uma dúvida frequente sobre [tema]','Muita gente pergunta isso; vamos esclarecer.','Responda com exemplo simples.'],['Um hábito que ajuda em [tema]','Pequenas ações podem ajudar na organização.','Mostre o hábito em sequência.']],
-'Tutorial':[['Como começar em [tema] em 3 passos','Quer começar? Acompanhe este passo a passo.','Mostre cada etapa numerada.'],['Como organizar [tema]','Veja uma forma simples de organizar essa tarefa.','Mostre antes, durante e depois.'],['Tutorial para iniciantes em [tema]','Se você ainda está aprendendo, este vídeo é para você.','Demonstre cada etapa com calma.']],
-'Mitos e verdades':[['Mito ou verdade sobre [tema]?','Será que isso é mesmo verdade? Vamos conferir.','Apresente a afirmação e explique com cuidado.'],['O que muita gente entende errado sobre [tema]','Existe uma confusão comum sobre esse assunto.','Compare o mito com a informação correta.'],['3 dúvidas sobre [tema]','Separei dúvidas que aparecem com frequência.','Responda uma dúvida por cena.']],
-'Bastidores':[['Como preparo um conteúdo sobre [tema]','Vou mostrar um pouco do meu processo.','Grave planejamento, pesquisa e revisão.'],['Ferramentas que uso para [tema]','Estas são algumas ferramentas que podem ajudar.','Mostre ferramentas e explique o uso.'],['O que acontece antes de publicar sobre [tema]','A publicação começa antes de apertar em postar.','Mostre roteiro, edição e conferência.']],
-'Lista de dicas':[['5 dicas práticas sobre [tema]','Anote estas ideias para consultar depois.','Apresente uma dica por cena.'],['3 pontos para quem começa em [tema]','Está começando? Foque nestes três pontos.','Liste os pontos e dê um exemplo.'],['Checklist básico de [tema]','Confira esta lista antes de seguir.','Mostre caixas de seleção na tela.']],
-'Pergunta e resposta':[['Por onde começar em [tema]?','Essa é uma das primeiras dúvidas de quem está começando.','Responda em três etapas.'],['Respondendo uma dúvida sobre [tema]','Recebi uma pergunta importante. Vamos responder.','Mostre a pergunta e explique.'],['O que fazer quando você trava em [tema]?','Se estiver sem saber o próximo passo, tente organizar a tarefa.','Dê uma sugestão concreta e simples.']]
+const val=id=>($('#'+id)?.value||'').trim();
+const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const storageKey='marketingpro21_tasks';
+function getTasks(){try{const x=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(x)?x:[]}catch(e){return []}}
+function saveTasks(x){try{localStorage.setItem(storageKey,JSON.stringify(x));return true}catch(e){alert('Não foi possível salvar. Verifique as configurações de armazenamento do navegador.');return false}}
+function updateStats(){const a=getTasks();$('#statTotal').textContent=a.length;$('#statDone').textContent=a.filter(x=>x.done).length;$('#statPending').textContent=a.filter(x=>!x.done).length}
+function shell(title,desc,form,button='Gerar resultado'){return `<div class="toolhead"><div><h2>${title}</h2><p>${desc}</p></div><span class="pill">MARKETINGPRO 2.1</span></div>${form}<div class="actions"><button class="btn primary" id="generate" type="button">${button}</button><button class="btn secondary" id="clear" type="button">Limpar</button></div><div class="result" id="result"><div class="resulttop"><strong>SEU RESULTADO</strong><button class="btn secondary" id="copy" type="button">Copiar texto</button></div><div class="resulttext" id="resulttext"></div></div><div class="hint">Dica: use informações verdadeiras e revise o resultado antes de publicar.</div>`}
+const tools={
+caption:{title:'Gerador de legendas',desc:'Crie legendas com gancho, mensagem principal, chamada para ação e hashtags.',form:`<div class="formgrid">${field('Assunto ou produto','topic','Ex.: e-book de organização financeira')}${select('Tom da comunicação','tone',['Profissional','Descontraído','Educativo','Inspirador','Direto e persuasivo'])}${select('Objetivo','goal',['Gerar comentários','Apresentar um produto','Ensinar algo','Atrair seguidores','Levar para o link da bio'])}${field('Público','aud','Ex.: pessoas que estão começando')}${area('Benefícios, características e informações','details','Quais informações reais devem aparecer?')}</div>`,run(){
+const t=val('topic'),tone=val('tone'),g=val('goal'),a=val('aud')||'pessoas interessadas no assunto',d=val('details');if(!t)return 'Preencha o assunto ou produto.';
+const hooks={'Profissional':`Conheça melhor ${t} e entenda os pontos principais.`,'Descontraído':`Vamos conversar sobre ${t}?`,'Educativo':`Quer entender melhor ${t}? Comece por estas informações.`,'Inspirador':`Aprender algo novo começa com um primeiro passo. Hoje, o assunto é ${t}.`,'Direto e persuasivo':`Está pesquisando sobre ${t}? Veja estas informações.`};
+const ctas={'Gerar comentários':'Qual é sua maior dúvida sobre esse assunto? Conte nos comentários.','Apresentar um produto':'Quer conhecer melhor? Confira os detalhes e as condições antes de decidir.','Ensinar algo':'Salve esta publicação para consultar quando precisar.','Atrair seguidores':'Acompanhe o perfil para encontrar novos conteúdos sobre o tema.','Levar para o link da bio':'Acesse o link da bio para conferir mais informações.'};
+const tags=t.toLowerCase().split(/\s+/).filter(x=>x.length>3).slice(0,2).map(x=>'#'+x.replace(/[^\p{L}\p{N}]/gu,''));
+return `${hooks[tone]}\n\n${d||`Neste conteúdo, você vai encontrar informações para entender melhor ${t} e avaliar o que faz sentido para sua realidade.`}\n\nPúblico: ${a}.\n\n${ctas[g]}\n\n${[...new Set(['#MarketingDigital','#ConteudoDigital','#Dicas',...tags])].join(' ')}`;
+}},
+ideas:{title:'Ideias para Reels e TikTok',desc:'Crie pautas com falas prontas, cenas separadas, duração e chamada para ação.',form:`<div class="formgrid">${field('Nicho ou tema','niche','Ex.: finanças pessoais')}${select('Formato','format',['Dica rápida','Tutorial','Mitos e verdades','Bastidores','Lista de dicas','Pergunta e resposta'])}${field('Público','people','Ex.: iniciantes')}${select('Quantidade','qty',['3','5','7'])}${area('Produto ou ponto que deseja destacar','ideaDetails','Opcional: informe um benefício, característica ou informação real')}</div>`,run(){
+ const n=val('niche'),p=val('people')||'quem está começando',f=val('format'),d=val('ideaDetails');if(!n)return 'Informe seu nicho ou tema.';
+ const marketing=/marketing|redes sociais|instagram|tiktok|conte[uú]do digital/i.test(n);
+ const ctaMap={'Dica rápida':'Salve este vídeo para consultar quando for planejar seu próximo conteúdo.','Tutorial':'Salve o passo a passo e conte qual etapa pretende testar.','Mitos e verdades':'Comente qual outra dúvida sobre o tema você quer ver esclarecida.','Bastidores':'Comente qual etapa do processo você gostaria de acompanhar.','Lista de dicas':'Salve a lista para usar como checklist.','Pergunta e resposta':'Deixe sua pergunta para um próximo vídeo.'};
+ const bank={
+ 'Dica rápida':[
+  {title:`O erro de começar ${n} sem conhecer o público`,hook:`Você está criando conteúdo sobre ${n}, mas sabe exatamente para quem?`,context:`Um conteúdo pode ficar confuso quando tenta falar com todo mundo ao mesmo tempo.`,body:marketing?`Antes de publicar, escolha um grupo de pessoas e uma necessidade que você quer abordar. Por exemplo: em vez de falar com todo mundo, faça um post para iniciantes que ainda não sabem planejar as publicações.`:`Antes de começar, pense em quem precisa dessa informação e qual dúvida essa pessoa quer resolver. Assim, você consegue escolher palavras e exemplos mais adequados.`,example:`Escreva: “Este conteúdo é para [público] que precisa de ajuda com [necessidade]”. Use essa frase para conferir se a ideia está clara.`,scene:`Fale diretamente com a câmera. Na tela, mostre a pergunta “Para quem é este conteúdo?” e depois exiba o exemplo preenchido.`},
+  {title:`Uma ação simples para organizar ${n}`,hook:`Quer dar o primeiro passo em ${n}? Comece definindo um objetivo.`,context:`Nem toda publicação precisa cumprir a mesma função.`,body:marketing?`Uma publicação pode ensinar algo, iniciar uma conversa ou apresentar um produto. Escolha apenas um objetivo principal antes de escrever o texto.`:`Defina o que você quer que a pessoa faça depois de consumir o conteúdo: entender uma informação, experimentar uma etapa ou buscar mais detalhes.`,example:`Pegue uma ideia e complete: “Depois de assistir, quero que a pessoa consiga ______”. Se a frase ficar vaga, ajuste o objetivo.`,scene:`Mostre três palavras na tela — ensinar, conversar e apresentar — e destaque uma delas enquanto explica.`},
+  {title:`Checklist para revisar ${n} antes de publicar`,hook:`Antes de publicar sobre ${n}, confira estes três pontos.`,context:`Uma revisão rápida ajuda a deixar a mensagem mais fácil de entender.`,body:`Primeiro: a ideia principal aparece logo no começo? Segundo: existe uma informação ou exemplo útil? Terceiro: a chamada para ação combina com o conteúdo?`,example:`Se o texto diz “saiba mais”, explique onde a pessoa encontra mais informações. Troque chamadas vagas por uma orientação clara e verdadeira.`,scene:`Exiba uma lista de três itens e marque cada um na tela enquanto fala.`},
+  {title:`Como transformar uma ideia vaga sobre ${n} em algo útil`,hook:`Sua ideia sobre ${n} está ampla demais? Faça este ajuste.`,context:`Temas muito grandes ficam mais fáceis de abordar quando viram uma pergunta específica.`,body:`Escolha uma dúvida pequena que seu público realmente tenha. Em seguida, responda com uma orientação prática e um exemplo simples, sem tentar explicar tudo em um único vídeo.`,example:`Troque “vou falar sobre ${n}” por “como escolher o objetivo de uma publicação”. A segunda opção já indica o que o vídeo vai ensinar.`,scene:`Mostre a frase ampla e transforme-a na pergunta específica em uma edição de antes e depois.`},
+  {title:`Uma forma de aproveitar melhor ${n}`,hook:`Está sem saber o que publicar sobre ${n}? Observe as dúvidas que se repetem.`,context:`Perguntas reais podem virar pautas mais próximas das necessidades do público.`,body:`Anote as perguntas que aparecem em conversas, comentários ou atendimentos. Escolha uma por vez e prepare uma resposta curta, clara e verificável.`,example:`Use a estrutura: pergunta, resposta direta e um exemplo. Não invente perguntas de clientes nem depoimentos; use dúvidas que você realmente recebeu ou apresente como exemplo hipotético.`,scene:`Grave uma tela de anotações fictícias, sem dados pessoais, e destaque uma pergunta para virar pauta.`}
+ ],
+ 'Tutorial':[
+  {title:`Passo a passo para começar em ${n}`,hook:`Está começando em ${n}? Faça estas três etapas na ordem.`,context:`Um processo simples ajuda a sair da ideia e chegar a uma primeira ação.`,body:`Primeiro, defina o que deseja alcançar. Depois, escolha uma tarefa pequena que contribua para esse objetivo. Por último, revise o que fez e anote o que precisa melhorar.`,example:`Mostre um exemplo do seu próprio contexto e deixe claro que é uma demonstração, não uma garantia de resultado.`,scene:`Numere as três etapas na tela e grave uma cena curta para cada uma.`},
+  {title:`Como planejar uma publicação sobre ${n}`,hook:`Vou mostrar como organizar uma publicação sobre ${n} sem complicar.`,context:`Antes de escrever, tenha clareza sobre a mensagem que deseja transmitir.`,body:`Escolha um público, defina uma única ideia principal, escreva uma abertura direta e desenvolva a explicação com um exemplo. Termine com uma chamada coerente.`,example:`Use este modelo: “Para [público], uma dica sobre [assunto] é [orientação]”. Depois, complete com informações reais.`,scene:`Grave a tela preenchendo cada campo de um pequeno roteiro, ocultando notificações e informações privadas.`},
+  {title:`Como revisar seu trabalho em ${n}`,hook:`Antes de considerar pronto seu conteúdo sobre ${n}, revise comigo.`,context:`Uma boa revisão verifica clareza e precisão, não apenas ortografia.`,body:`Leia em voz alta, retire repetições, confira nomes e informações e veja se a conclusão combina com a abertura. Se houver uma promessa, confirme se ela pode ser sustentada.`,example:`Compare uma frase genérica com uma versão específica e verdadeira, explicando o que foi melhorado.`,scene:`Mostre um texto de exemplo com alterações na tela e destaque cada revisão.`}
+ ],
+ 'Mitos e verdades':[
+  {title:`Mito ou verdade: ${n} exige resultados imediatos?`,hook:`Será que em ${n} tudo precisa dar certo logo no começo?`,context:`É importante desconfiar de promessas de resultado rápido ou garantido.`,body:`O progresso depende do contexto, da qualidade da execução e de fatores que podem estar fora do seu controle. Desconfie de fórmulas que prometem o mesmo resultado para todas as pessoas.`,example:`Apresente uma promessa exagerada fictícia e explique quais informações seriam necessárias para avaliá-la.`,scene:`Use as telas “MITO” e “ATENÇÃO” e explique sem apontar para casos não verificados.`},
+  {title:`Uma confusão comum sobre ${n}`,hook:`Muita gente confunde estas duas coisas em ${n}.`,context:`Conceitos parecidos podem ter funções diferentes.`,body:`Explique o primeiro conceito em uma frase, depois o segundo. Mostre como cada um aparece na prática e em que situação faz sentido usar cada abordagem.`,example:`Escolha dois termos reais do seu tema e confirme as definições antes de gravar.`,scene:`Coloque os dois conceitos lado a lado e use uma cena para cada definição.`},
+  {title:`O que vale conferir antes de acreditar em uma dica sobre ${n}`,hook:`Viu uma dica sobre ${n} que parece boa demais? Confira isto.`,context:`Uma informação compartilhada muitas vezes não se torna automaticamente verdadeira.`,body:`Procure a origem, veja a data, confira se há contexto e compare com fontes confiáveis. Se não conseguir verificar, não apresente como fato.`,example:`Mostre uma checklist de verificação e use uma afirmação fictícia claramente identificada como exemplo.`,scene:`Grave a tela de uma checklist genérica; não simule fontes ou comprovantes reais.`}
+ ],
+ 'Bastidores':[
+  {title:`Como preparo um conteúdo sobre ${n}`,hook:`Quer ver o processo por trás de um conteúdo sobre ${n}?`,context:`A publicação começa antes da gravação.`,body:`Eu organizo a ideia, penso em quem vai assistir, separo as informações que preciso conferir e monto uma sequência curta para explicar o assunto.`,example:`Mostre um roteiro simples com abertura, explicação e fechamento. Adapte a fala ao seu processo real.`,scene:`Faça cortes curtos mostrando planejamento, anotações e preparação da gravação.`},
+  {title:`Como organizo minhas ideias de ${n}`,hook:`Quando surgem várias ideias sobre ${n}, como escolher uma?`,context:`Nem toda ideia precisa virar publicação imediatamente.`,body:`Anote as ideias, agrupe as que tratam de assuntos parecidos e escolha primeiro aquela que responde a uma dúvida clara do público.`,example:`Mostre três ideias fictícias e explique por que uma delas é mais específica e fácil de desenvolver.`,scene:`Filme uma lista de ideias e destaque uma delas com marcação visual.`},
+  {title:`Da pesquisa à publicação: ${n}`,hook:`Veja as etapas que ajudam a preparar um conteúdo responsável sobre ${n}.`,context:`Pesquisar e revisar faz parte da criação.`,body:`Comece definindo a pergunta, procure informações confiáveis, escreva com suas palavras e revise se o conteúdo não exagera nem promete algo que não pode garantir.`,example:`Mostre uma anotação de pesquisa sem dados pessoais e a versão final resumida.`,scene:`Grave pequenos trechos do processo, sem expor contas, mensagens ou dados privados.`}
+ ],
+ 'Lista de dicas':[
+  {title:`Três pontos para melhorar seu conteúdo sobre ${n}`,hook:`Anote estes três pontos antes de criar seu próximo conteúdo sobre ${n}.`,context:`Pequenos ajustes podem deixar a mensagem mais organizada.`,body:`Um: fale com um público definido. Dois: trabalhe uma ideia principal por publicação. Três: termine com uma orientação clara para quem assistiu.`,example:`Escolha uma publicação sua ou um exemplo fictício e mostre como aplicar os três pontos.`,scene:`Apresente cada dica em uma tela numerada, com cortes entre os itens.`},
+  {title:`Três perguntas para planejar ${n}`,hook:`Responda estas três perguntas antes de começar com ${n}.`,context:`As respostas ajudam a dar direção ao conteúdo.`,body:`Quem precisa desta informação? Qual dúvida será respondida? Que próximo passo é adequado para o público?`,example:`Responda às três perguntas usando um único tema de exemplo e mostre como elas orientam a pauta.`,scene:`Exiba uma pergunta por vez e preencha respostas curtas na tela.`},
+  {title:`Checklist de qualidade para ${n}`,hook:`Use esta lista rápida para revisar seu próximo conteúdo sobre ${n}.`,context:`Uma revisão simples pode evitar mensagens confusas.`,body:`Confira se o assunto está claro, se as informações foram verificadas, se o exemplo ajuda a entender e se a chamada final é honesta e específica.`,example:`Mostre um checklist e marque os itens apenas depois de conferir cada um.`,scene:`Use uma lista visual e marque os quatro itens ao longo do vídeo.`}
+ ],
+ 'Pergunta e resposta':[
+  {title:`Por onde começar em ${n}?`,hook:`“Não sei por onde começar em ${n}.” Se essa é sua dúvida, veja isto.`,context:`O primeiro passo é escolher uma tarefa pequena e possível.`,body:`Defina o que quer aprender, procure uma fonte confiável e pratique uma etapa de cada vez. Não precisa tentar resolver tudo no primeiro dia.`,example:`Dê um exemplo de uma tarefa inicial relacionada ao seu tema, sem prometer resultados.`,scene:`Mostre a pergunta escrita na tela e responda olhando para a câmera.`},
+  {title:`Como escolher uma boa ideia sobre ${n}?`,hook:`Como saber se uma ideia sobre ${n} vale um vídeo?`,context:`Uma pauta útil responde a uma dúvida ou apresenta uma informação relevante.`,body:`Pergunte se o público entende o assunto, se você consegue explicar com clareza e se tem informações suficientes para sustentar o que vai dizer.`,example:`Compare uma pauta ampla com uma pergunta específica e explique a diferença.`,scene:`Mostre as duas pautas na tela e destaque a mais específica.`},
+  {title:`O que fazer quando falta ideia para ${n}?`,hook:`Ficou sem ideias para falar de ${n}? Experimente este método.`,context:`Você pode encontrar pautas observando dúvidas e etapas do próprio processo.`,body:`Anote perguntas frequentes, erros que precisam de explicação e tarefas que podem ser demonstradas. Escolha uma e transforme em um vídeo curto.`,example:`Crie três pautas a partir de uma pergunta: explicação, passo a passo e checklist.`,scene:`Mostre uma pergunta no centro da tela e três possíveis formatos surgindo ao lado.`}
+ ]};
+ const chosen=bank[f]||bank['Dica rápida'],count=Math.min(Number(val('qty'))||3,chosen.length);
+ return chosen.slice(0,count).map((x,i)=>{const detail=d?` Ponto informado: ${d}. Inclua-o somente se for verdadeiro e relevante para este exemplo.`:'';return `${i+1}. ${x.title}\nDuração sugerida: 35 a 45 segundos\nPúblico: ${p}\n\nROTEIRO FALADO\n0–4s | GANCHO\n“${x.hook}”\n\n4–10s | CONTEXTO\n“${x.context}”\n\n10–28s | EXPLICAÇÃO\n“${x.body}”\n\n28–38s | EXEMPLO\n“${x.example}${detail}”\n\n38–45s | CHAMADA PARA AÇÃO\n“${ctaMap[f]}”\n\nORIENTAÇÃO DE CENA (não é fala)\n${x.scene}\n\nDICA DE GRAVAÇÃO\nUse áudio claro, legendas revisadas e imagens próprias ou licenciadas. Confira as informações antes de publicar.`;}).join('\n\n────────────────────\n\n');
+}},
+titles:{title:'Criador de títulos',desc:'Crie títulos claros, específicos e atraentes para diferentes canais.',form:`<div class="formgrid">${field('Tema ou produto','subject','Ex.: organização financeira')}${select('Estilo','style',['Curioso','Educativo','Lista','Passo a passo','Problema e solução','Direto'])}${field('Público-alvo','target','Ex.: pessoas iniciantes')}${select('Onde será usado','titlePlace',['Instagram','TikTok','Blog / artigo','Página de vendas','E-mail'])}</div>`,run(){
+const s=val('subject').trim(),t=val('target').trim()||'iniciantes',st=val('style'),place=val('titlePlace');
+if(!s)return 'Informe o tema ou produto.';
+const bank={
+'Curioso':[
+`O que quase ninguém explica sobre ${s}`,
+`${s}: será que você está começando pelo caminho mais difícil?`,
+`Antes de tentar ${s}, descubra este ponto`,
+`A dúvida sobre ${s} que merece uma resposta clara`,
+`O detalhe sobre ${s} que pode passar despercebido`,
+`Você realmente entende como funciona ${s}?`,
+`O que observar antes de escolher ${s}`,
+`Uma nova forma de olhar para ${s}`
+],
+'Educativo':[
+`${s} explicado de forma simples para ${t}`,
+`O que é ${s} e como começar`,
+`Guia básico de ${s}: conceitos que você precisa conhecer`,
+`Entenda os primeiros passos de ${s}`,
+`${s}: conceitos essenciais sem complicação`,
+`Como funciona ${s}: uma explicação para iniciantes`,
+`O que aprender primeiro sobre ${s}`,
+`Aprenda a organizar suas ideias sobre ${s}`
+],
+'Lista':[
+`5 pontos para entender melhor ${s}`,
+`3 erros comuns ao começar com ${s}`,
+`7 perguntas para fazer antes de escolher ${s}`,
+`5 ideias práticas relacionadas a ${s}`,
+`3 cuidados importantes para quem está começando em ${s}`,
+`Checklist: o que revisar antes de trabalhar com ${s}`,
+`4 maneiras de organizar seu processo de ${s}`,
+`3 passos para dar início a ${s}`
+],
+'Passo a passo':[
+`Como começar com ${s}: um passo a passo simples`,
+`${s} do zero: por onde começar`,
+`Um roteiro inicial para organizar ${s}`,
+`Como planejar ${s} em etapas`,
+`Primeiros passos em ${s}: um guia prático`,
+`Como sair da ideia e montar um plano de ${s}`,
+`Aprenda a estruturar ${s} passo a passo`,
+`Um método simples para começar a estudar ${s}`
+],
+'Problema e solução':[
+`Tem dificuldade com ${s}? Comece por este ponto`,
+`Como evitar confusão ao organizar ${s}`,
+`3 dificuldades comuns em ${s} e como lidar com elas`,
+`Quando ${s} parece complicado: organize assim`,
+`O que revisar quando ${s} não está claro`,
+`Como resolver dúvidas básicas sobre ${s}`,
+`Pare de tentar fazer tudo de uma vez em ${s}`,
+`Um jeito mais simples de planejar ${s}`
+],
+'Direto':[
+`Guia prático de ${s}`,
+`Como começar a trabalhar com ${s}`,
+`Dicas essenciais sobre ${s}`,
+`Aprenda o básico de ${s}`,
+`Planejamento de ${s} para iniciantes`,
+`Informações importantes antes de começar com ${s}`,
+`Organize seu próximo passo em ${s}`,
+`Conheça os fundamentos de ${s}`
+]};
+const finance=/finan[cç]|dinheiro|or[cç]amento pessoal/i.test(s);
+const clean=s.replace(/^(e[ -]?book|guia|curso)\\s+(de|sobre)\\s+/i,'').trim();
+const topic=clean.charAt(0).toUpperCase()+clean.slice(1);
+let titles=bank[st]||bank['Direto'];
+if(finance && st==='Curioso'){
+ titles=[
+ 'Seu dinheiro acaba antes do fim do mês?',
+ 'Você sabe para onde vai seu dinheiro?',
+ 'Por que organizar as finanças parece tão difícil?',
+ 'O que observar antes de montar seu orçamento?',
+ 'O primeiro passo para entender seus gastos',
+ 'Como começar a organizar o dinheiro sem complicação?',
+ 'Quais dúvidas surgem ao começar a cuidar das finanças?',
+ 'O que um e-book de organização financeira pode ensinar?'
+ ];
+} else if(st==='Curioso'){
+ titles=[
+ `O que vale saber sobre ${clean}?`,
+ `${topic}: por onde começar?`,
+ `Qual dúvida sobre ${clean} merece uma resposta?`,
+ `O que observar antes de escolher algo sobre ${clean}?`,
+ `Um detalhe sobre ${clean} que vale conhecer`,
+ `Como ${clean} funciona na prática?`,
+ `O que muda quando você entende ${clean}?`,
+ `Por que falar de ${clean} agora?`
+ ];
+}
+if(place==='Instagram'||place==='TikTok'){
+ titles=titles.map(x=>x.length>95?x.replace(/\s+que merece uma resposta clara/,''):x);
+}
+
+const channelNote={
+'Instagram':'Prefira um título curto, fácil de ler na tela e compreensível sem contexto.',
+'TikTok':'Use uma frase direta que desperte interesse sem exagerar ou prometer resultados.',
+'Blog / artigo':'Priorize clareza e inclua naturalmente o termo principal no título.',
+'Página de vendas':'Destaque o que é a oferta e para quem foi pensada, sem promessas não comprovadas.',
+'E-mail':'Use uma linha de assunto específica e honesta, que antecipe o conteúdo da mensagem.'
+}[place]||'Priorize clareza e relevância.';
+return `CRIADOR DE TÍTULOS — ${place}\nTema: ${s}\nPúblico: ${t}\nEstilo: ${st}\n\nSUGESTÕES\n\n`+titles.map((x,i)=>`${i+1}. ${x}`).join('\n')+`\n\nDICA PARA ESTE CANAL\n${channelNote}\n\nREVISÃO ANTES DE USAR\nEscolha o título que representa fielmente o conteúdo. Evite promessas, números ou resultados que não possam ser comprovados. Se o título ficar amplo, acrescente uma dúvida, etapa ou benefício específico que realmente apareça no material.`;
+}},
+calendar:{title:'Calendário de conteúdo',desc:'Planeje, edite e acompanhe suas publicações. Os dados ficam neste navegador.',form:`<div class="formgrid">${field('Data','date','',false,'date')}${field('Horário','posttime','',false,'time')}${select('Canal','channel',['Instagram','TikTok','YouTube','YouTube Shorts','Facebook','LinkedIn','Blog','Outro'])}${field('Tema da publicação','posttopic','Ex.: 3 dicas para começar')}${select('Formato','postformat',['Reels / vídeo curto','Carrossel','Stories','Imagem única','Artigo','Vídeo longo','Outro'])}${select('Status','poststatus',['Planejado','Em produção','Publicado'])}${field('Objetivo','postgoal','Ex.: ensinar algo',true)}</div>`,run(){
+const date=val('date'),topic=val('posttopic');if(!date||!topic)return 'Preencha a data e o tema da publicação.';
+const tasks=getTasks(),status=val('poststatus');const item={id:editingId??Date.now(),date,time:val('posttime'),channel:val('channel'),topic,format:val('postformat'),goal:val('postgoal'),status,done:status==='Publicado'};
+const next=editingId===null?[...tasks,item]:tasks.map(t=>t.id===editingId?item:t);
+if(!saveTasks(next))return 'Não foi possível salvar a publicação.';
+const wasEdit=editingId!==null;editingId=null;$('#generate').textContent='Adicionar publicação';$('#posttopic').value='';$('#postgoal').value='';$('#posttime').value='';$('#poststatus').value='Planejado';renderTasks();updateStats();return wasEdit?'Publicação atualizada.':'Publicação adicionada ao calendário.';
+}},
+product:{title:'Descrições de produtos',desc:'Crie textos comerciais adaptados ao formato escolhido, usando apenas informações reais fornecidas por você.',form:`<div class="formgrid">${field('Nome do produto','pname','Ex.: Guia de planejamento')}${field('Tipo de produto','ptype','Ex.: e-book, curso, acessório')}${field('Público','paud','Ex.: iniciantes')}${field('Principal benefício','benefit','Ex.: organizar a rotina')}${area('Características e detalhes','pdetails','Ex.: PDF com 20 páginas e exercícios')}${area('Diferencial comprovável (opcional)','pdiff','Ex.: planilha editável incluída')}${select('Formato da descrição','pformat',['Página de vendas','Descrição curta','Redes sociais'])}${field('Chamada para ação (opcional)','pcta','Ex.: Confira os detalhes')}</div>`,run(){
+const n=val('pname'),ty=val('ptype'),b=val('benefit'),a=val('paud'),d=val('pdetails'),df=val('pdiff'),f=val('pformat'),cta=val('pcta');
+if(!String(n||'').trim()||!String(b||'').trim())return 'Informe o nome do produto e seu principal benefício.';
+const clean=x=>String(x||'').trim().replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+const sentence=x=>{const v=clean(x);return v?v.charAt(0).toUpperCase()+v.slice(1)+'.':''};
+const lower=x=>{const v=clean(x);return v?v.charAt(0).toLowerCase()+v.slice(1):''};
+const name=clean(n),type=clean(ty),benefit=clean(b),audience=clean(a),details=clean(d),diff=clean(df);
+const productName=name+(type?' ('+type+')':'');
+const action=String(cta||'').trim()||'Confira os detalhes do produto para conhecer melhor a proposta.';
+if(f==='Descrição curta'){
+  const intro=audience?`Uma opção para ${lower(audience)} que desejam ${lower(benefit)}.`:`Uma opção para quem deseja ${lower(benefit)}.`;
+  return `${productName}\n\n${intro}${details?' O material inclui '+lower(details)+'.':''}${diff?' Como diferencial, '+lower(diff)+'.':''}\n\n${action}`;
+}
+if(f==='Redes sociais'){
+  const opening=audience?`Está começando ${lower(audience)} e quer ${lower(benefit)}?`:`Quer ${lower(benefit)}?`;
+  const presentation=`Conheça ${name}${type?' ('+lower(type)+')':''}, uma opção para quem busca esse tipo de orientação.`;
+  return `${opening}\n\n${presentation}${details?'\n\nVocê encontra '+lower(details)+'.':''}${diff?'\n\n'+sentence(diff):''}\n\n${action}`;
+}
+// Página de vendas: estrutura própria, com apresentação conectada e seções comerciais claras.
+const audienceLine=audience?`Este material é voltado a ${lower(audience)} e apresenta uma proposta relacionada a ${lower(benefit)}.`:`Este material apresenta uma proposta para quem deseja ${lower(benefit)}.`;
+const contentBlock=details?`O QUE VOCÊ VAI ENCONTRAR\n${sentence(details)}`:'';
+const differenceBlock=diff?`UM DIFERENCIAL DO MATERIAL\n${sentence(diff)}`:'';
+const sections=[
+ `${type?type.toUpperCase()+' • MARKETING DIGITAL\n':''}${name}\n${sentence(benefit)}`,
+ audienceLine,
+ contentBlock,
+ differenceBlock,
+ `ANTES DE ESCOLHER\nConfira os materiais incluídos, o formato de acesso e as condições da oferta. Assim, você pode avaliar se o conteúdo corresponde ao que procura.`,
+ `SAIBA MAIS\n${action}`
+].filter(Boolean);
+return sections.join('\n\n');
+}
+},
+sales:{title:'Planejador de vendas',desc:'Transforme sua meta em um plano de divulgação, acompanhamento e revisão.',form:`<div class="formgrid">
+${field('Produto ou serviço','sproduct','O que você oferece?')}
+${field('Público-alvo','salesAudience','Ex.: iniciantes no marketing digital')}
+${field('Principal benefício comprovável','salesBenefit','Que necessidade real atende?')}
+${area('O que está incluído na oferta','salesOffer','Informe conteúdo, características e condições importantes.')}
+${field('Meta de vendas no período','sgoal','Ex.: 12',false,'number')}
+${select('Período','period',['7 dias','15 dias','30 dias'])}
+${field('Canal principal','saleschannel','Ex.: Instagram')}
+${field('Preço por unidade (R$)','sprice','Ex.: 49,90',false,'number')}
+${area('Ações que você consegue realizar','actions','Ex.: publicar demonstrações, responder dúvidas, preparar stories...')}
+</div>`,run(){
+const p=val('sproduct').trim(),aud=val('salesAudience').trim(),benefit=val('salesBenefit').trim(),offer=val('salesOffer').trim(),g=Number(val('sgoal')),per=val('period'),c=val('saleschannel').trim()||'seu canal principal',price=Number(String(val('sprice')).replace(',','.')),a=val('actions').trim();
+if(!p||!Number.isFinite(g)||g<1||!Number.isInteger(g))return 'Informe o produto ou serviço e uma meta de vendas válida (número inteiro maior que zero).';
+const days=Number(per.split(' ')[0]),daily=g/days,weekly=g/days*7;
+const cleanText=x=>String(x||'').trim().replace(/\s+/g,' ').replace(/[.!?]+$/,'');
+const sentenceText=x=>{const v=cleanText(x);return v?v.charAt(0).toUpperCase()+v.slice(1)+'.':'';};
+const audience=sentenceText(aud),benefitText=sentenceText(benefit);
+const revenue=Number.isFinite(price)&&price>0?`Receita bruta hipotética se a meta for atingida: ${money(price*g)}. É apenas uma simulação; não inclui taxas, custos, impostos, reembolsos ou outros descontos.\n`:'';
+const audienceLine=aud?`Público prioritário: ${audience}`:'Defina um público prioritário antes de iniciar a divulgação.';
+const benefitLine=benefit?`Benefício a comunicar: ${benefitText} Use exemplos reais e evite garantir resultados.`:'Antes de divulgar, escreva em uma frase qual necessidade real a oferta atende.';
+const offerLine=offer?`INFORMAÇÕES DA OFERTA\n${offer}\n`:'INFORMAÇÕES DA OFERTA\nOrganize o que está incluído, o formato de entrega, o preço e as condições antes de apresentar a oferta.\n';
+const actionLine=a?sentenceText(a):`1. Apresente uma dúvida comum de ${aud||'seu público'} relacionada a ${p} e publique uma orientação útil.\n2. Explique com clareza como ${p} se relaciona a ${benefit?cleanText(benefit):'a necessidade apresentada'}, sem prometer resultados.\n3. ${offer?'Apresente o que está incluído na oferta: '+cleanText(offer)+'.':'Complete as informações sobre o que está incluído na oferta antes de fazer uma apresentação detalhada.'}\n4. Responda às perguntas recebidas e convide as pessoas a consultar os detalhes e as condições da oferta no canal ${c}.`;
+const checkpoints=days===7?`DIAS 1–2 — Preparar a comunicação e publicar conteúdo que responda às principais dúvidas.\nDIAS 3–5 — Apresentar o produto com informações claras, demonstrações e respostas às perguntas recebidas.\nDIAS 6–7 — Retomar dúvidas pendentes, revisar os dados e registrar o que funcionou.`:days===15?`DIAS 1–3 — Preparar a oferta, revisar as informações e publicar conteúdo educativo.\nDIAS 4–10 — Alternar conteúdos úteis, demonstrações e apresentação transparente do produto.\nDIAS 11–15 — Responder dúvidas, acompanhar interessados e revisar os resultados.`:`DIAS 1–7 — Preparar a oferta, identificar dúvidas do público e publicar conteúdo educativo.\nDIAS 8–20 — Manter uma rotina de conteúdo, demonstrações e apresentação transparente do produto.\nDIAS 21–30 — Retomar dúvidas, analisar os resultados e ajustar a comunicação para o próximo ciclo.`;
+const unit=g===1?'venda':'vendas';
+const dailyUnit=daily===1?'venda':'vendas';
+return `PLANO DE VENDAS — ${p}\n\n1. META E REFERÊNCIAS\nMeta: ${g} ${unit} em ${per}.\nMédia matemática: ${daily.toFixed(2).replace('.',',')} ${dailyUnit} por dia; aproximadamente ${weekly.toFixed(1).replace('.',',')} por semana. Isso é uma referência para organizar o esforço, não uma previsão ou garantia de vendas.\n${revenue}\n2. PÚBLICO E PROPOSTA\n${audienceLine}\n${benefitLine}\n\n${offerLine}\n3. CANAL E AÇÕES\nCanal prioritário: ${c}.\nAções planejadas:\n${actionLine}\n\n4. CRONOGRAMA SUGERIDO\n${checkpoints}\n\n5. ACOMPANHAMENTO\nRegistre periodicamente: conteúdos publicados, visualizações ou alcance, cliques, conversas iniciadas, dúvidas frequentes e vendas efetivamente confirmadas. Compare os dados do mesmo período e não confunda interesse ou cliques com vendas.\n\n6. REVISÃO FINAL\nAo terminar ${per}, compare as vendas confirmadas com a meta. Identifique quais conteúdos geraram conversas relevantes, quais dúvidas se repetiram e quais etapas podem ser melhoradas. Ajuste o próximo plano com base nos dados reais.`;
+}},strategy:{title:'Estratégias de marketing',desc:'Crie um plano prático de posicionamento, conteúdo, divulgação e acompanhamento para seu projeto.',form:`<div class="formgrid">
+${field('Produto, serviço ou projeto','project','Ex.: e-book Instagram que vende')}
+${field('Público que deseja alcançar','market','Ex.: iniciantes no marketing digital')}
+${field('Principal necessidade do público','need','Que dúvida ou dificuldade sua oferta ajuda a atender?')}
+${select('Objetivo principal','objective',['Aumentar reconhecimento','Atrair visitantes','Gerar contatos','Conseguir vendas','Fortalecer relacionamento'])}
+${select('Orçamento disponível','budget',['Sem orçamento','Baixo orçamento','Orçamento definido'])}
+${select('Canal prioritário','mainchannel',['Instagram','TikTok','YouTube','Facebook','LinkedIn','Blog / site','Ainda não definido'])}
+${area('Benefício, características e diferenciais comprováveis','context','Informe o que a oferta realmente entrega, o que está incluído e seus diferenciais.',true)}
+${area('Materiais e recursos disponíveis (opcional)','resources','Ex.: fotos próprias, demonstração, depoimentos autorizados, página do produto, tempo disponível.',true)}
+</div>`,run(){
+const clean=x=>String(x||'').trim().replace(/\s+/g,' ').replace(/[.!?]+$/,'');
+const sentence=x=>{const v=clean(x);return v?v.charAt(0).toUpperCase()+v.slice(1)+'.':'';};
+const p=clean(val('project')),m=clean(val('market')),need=clean(val('need')),o=val('objective'),b=val('budget'),c=clean(val('context')),ch=val('mainchannel'),resources=clean(val('resources'));
+if(!p||!m)return 'Informe o produto ou projeto e o público que deseja alcançar.';
+const metrics={
+'Aumentar reconhecimento':'alcance, visualizações, visitas ao perfil e frequência de exposição',
+'Atrair visitantes':'cliques no link, visitas qualificadas à página e origem dos acessos',
+'Gerar contatos':'mensagens recebidas, contatos relevantes e dúvidas recorrentes',
+'Conseguir vendas':'pedidos, vendas confirmadas e taxa de conversão; diferencie interesse de compra concluída',
+'Fortalecer relacionamento':'comentários relevantes, respostas, salvamentos, compartilhamentos e retorno do público'
+}[o]||'alcance, interações relevantes e ações relacionadas ao objetivo';
+const channelPlan={
+'Instagram':[
+'Publique carrosséis ou posts que expliquem dúvidas frequentes de '+m+'.',
+'Use Stories para bastidores, perguntas e respostas; apresente a oferta com informações claras.',
+'Quando fizer sentido, publique um Reel demonstrando uma característica real de '+p+'.',
+'Organize a bio e o link para que a pessoa encontre facilmente os detalhes da oferta.'
+],
+'TikTok':[
+'Crie vídeos curtos com uma dúvida específica de '+m+' e uma orientação prática.',
+'Mostre uma demonstração real de '+p+', sem exagerar benefícios ou resultados.',
+'Varie entre explicação, passo a passo e respostas a comentários.',
+'Finalize com uma orientação clara sobre onde encontrar mais informações.'
+],
+'YouTube':[
+'Planeje vídeos que respondam perguntas comuns de '+m+'.',
+'Faça uma demonstração ou explicação completa de '+p+' quando houver material para isso.',
+'Organize títulos e descrições para deixar o assunto do vídeo claro.',
+'Use comentários e dúvidas recebidas para definir os próximos temas.'
+],
+'Facebook':[
+'Compartilhe publicações úteis em sua página e, quando permitido, em comunidades relevantes.',
+'Use imagens e textos explicativos para apresentar características reais de '+p+'.',
+'Responda comentários e mensagens com informações objetivas.',
+'Verifique as regras de cada grupo antes de divulgar qualquer oferta.'
+],
+'LinkedIn':[
+'Publique aprendizados e explicações relacionadas ao problema que '+p+' aborda.',
+'Apresente o contexto, o público indicado e as características verificáveis da oferta.',
+'Participe de conversas profissionais relevantes sem enviar mensagens promocionais em massa.',
+'Use artigos ou documentos quando o assunto exigir uma explicação mais completa.'
+],
+'Blog / site':[
+'Crie um artigo que responda a uma pergunta concreta de '+m+'.',
+'Explique o tema com subtítulos, exemplos e informações úteis.',
+'Apresente '+p+' em contexto, informando conteúdo, formato e condições.',
+'Inclua uma chamada para ação clara e revise se os links estão funcionando.'
+],
+'Ainda não definido':[
+'Escolha primeiro a plataforma em que '+m+' costuma buscar informações sobre esse assunto.',
+'Comece por um formato simples que consiga produzir com regularidade.',
+'Publique uma orientação útil e observe as perguntas e respostas recebidas.',
+'Defina um caminho claro para a pessoa consultar informações completas sobre '+p+'.'
+]
+}[ch];
+const positioning= c
+? `Apresente ${p} como uma opção para ${m}, explicando de forma concreta como se relaciona a ${need||'a necessidade informada pelo público'}. Use somente estas informações fornecidas: ${sentence(c)}`
+: `Explique em linguagem simples o que é ${p}, para quem foi pensado e qual necessidade atende. Antes de divulgar diferenciais, complete as informações sobre conteúdo, funcionamento, formato e condições.`;
+const needLine=need?`Necessidade a considerar: ${sentence(need)}`:'Pesquise ou converse com pessoas do público para identificar dúvidas e necessidades antes de definir a mensagem.';
+const resourcesLine=resources?`Recursos disponíveis: ${sentence(resources)}`:'Recursos: comece com materiais que já possui e não apresente depoimentos, resultados ou características que não possa comprovar.';
+const budgetLine=b==='Sem orçamento'
+?'Priorize conteúdo orgânico, demonstrações feitas com recursos próprios e relacionamento com o público. Não dependa de anúncios pagos.'
+:b==='Baixo orçamento'
+?'Priorize ações orgânicas e só considere um teste pago pequeno se houver orçamento disponível e uma forma de acompanhar o resultado.'
+:'Defina um limite de investimento que caiba no orçamento, estabeleça o objetivo do teste e acompanhe os custos antes de ampliar qualquer ação.';
+const weekly=[
+'DIA 1 — Revise a descrição da oferta, o público indicado, os materiais incluídos e as condições.',
+'DIA 2 — Liste perguntas reais do público e escolha uma para responder em conteúdo.',
+'DIA 3 — Publique uma orientação útil relacionada à necessidade identificada.',
+'DIA 4 — Apresente uma característica ou demonstração verificável de '+p+'.',
+'DIA 5 — Responda dúvidas e registre as objeções mais frequentes.',
+'DIA 6 — Explique para quem a oferta é indicada e o que a pessoa encontrará.',
+'DIA 7 — Analise os indicadores, identifique o conteúdo mais útil e planeje a próxima semana.'
+];
+return `ESTRATÉGIA DE MARKETING — ${p}
+
+1. POSICIONAMENTO
+${positioning}
+Público prioritário: ${sentence(m)}
+${needLine}
+
+2. MENSAGEM E CONTEÚDO
+Mensagem central: comunique com clareza o que ${p} oferece, para quem é indicado e quais informações ajudam o público a avaliar a proposta.
+Pilares de conteúdo:
+• Educação: responda dúvidas reais de ${m} com explicações úteis.
+• Demonstração: mostre como funciona ou o que está incluído, usando exemplos verdadeiros.
+• Apresentação: explique características, formato, condições e limitações da oferta.
+• Relacionamento: convide o público a perguntar e responda sem pressionar.
+${c?'Informações fornecidas para orientar a comunicação: '+sentence(c):'Antes de criar mensagens promocionais, informe os benefícios e diferenciais que podem ser comprovados.'}
+
+3. DIVULGAÇÃO POR CANAL
+Canal prioritário: ${ch}.
+${channelPlan.map((x,i)=>(i+1)+'. '+x).join('\n')}
+${resourcesLine}
+
+4. PLANO DE AÇÃO — PRIMEIROS 7 DIAS
+${weekly.join('\n')}
+
+5. ORÇAMENTO E ORGANIZAÇÃO
+${budgetLine}
+Mantenha uma frequência que seja possível cumprir. Reaproveite um mesmo assunto em formatos diferentes quando isso ajudar, sem publicar conteúdo repetitivo.
+
+6. OBJETIVO E INDICADORES
+Objetivo escolhido: ${o}.
+Acompanhe: ${metrics}.
+Registre também o conteúdo publicado, a data, o canal e as perguntas recebidas. Compare períodos equivalentes e considere apenas vendas efetivamente confirmadas quando avaliar vendas.
+
+7. REVISÃO E PRÓXIMOS AJUSTES
+Ao final da semana, identifique quais temas despertaram dúvidas relevantes, quais conteúdos foram úteis e onde as pessoas deixaram de avançar. Mantenha o que funcionou, ajuste o que ficou confuso e teste uma mudança por vez.
+Este plano é uma orientação inicial, não uma garantia de alcance, contatos ou vendas. Adapte as ações aos dados reais e às regras da plataforma.`;
+}}
 };
-let arr=sets[f]||sets['Dica rápida'];let count=Number(v('qty'));return arr.slice(0,count).map((x,i)=>`${i+1}. ${x[0].replaceAll('[tema]',n)}\nGancho (primeiros segundos): ${x[1]}\nCenas: ${x[2]}\nPúblico: ${p}.\n${d?'Ponto a destacar: '+d:'Dica: use um exemplo verdadeiro e evite prometer resultados garantidos.'}\nCTA: peça para salvar, comentar uma dúvida ou acompanhar o perfil.`).join('\n\n────────────────────\n\n')}},
-titles:{title:'Criador de títulos',desc:'Crie títulos variados para posts, vídeos, artigos e ofertas.',form:`<div class="formgrid">${field('Tema ou produto','subject','Ex.: organização financeira')}${select('Estilo','style',['Curioso','Educativo','Lista','Passo a passo','Problema e solução','Direto'])}${field('Público-alvo','target','Ex.: pessoas iniciantes')}${select('Onde será usado','titlePlace',['Instagram','TikTok','Blog / artigo','Página de vendas','E-mail'])}</div>`,run:()=>{
-let s=v('subject'),t=v('target')||'iniciantes',st=v('style'),place=v('titlePlace');if(!s)return 'Informe o tema ou produto.';
-let a={
-'Curioso':[`O que você precisa saber sobre ${s} antes de começar`,`A pergunta sobre ${s} que vale a pena fazer`,`O que costuma passar despercebido em ${s}`,`${s}: veja por outro ângulo`,`Será que você está aproveitando bem ${s}?`],
-'Educativo':[`${s}: guia introdutório para ${t}`,`Entenda ${s} de forma simples`,`O que é ${s} e como funciona`,`Conceitos essenciais de ${s}`,`${s} explicado para quem está começando`],
-'Lista':[`5 ideias para explorar ${s}`,`7 pontos importantes sobre ${s}`,`3 cuidados para quem está começando em ${s}`,`Checklist básico de ${s}`,`5 dúvidas comuns sobre ${s}`],
-'Passo a passo':[`Como começar com ${s}: passo a passo`,`Um roteiro simples para aprender ${s}`,`${s} do zero: primeiros passos`,`Como organizar sua jornada em ${s}`,`Comece por aqui: um plano básico de ${s}`],
-'Problema e solução':[`Dificuldades comuns em ${s} e como lidar com elas`,`Está com dúvidas sobre ${s}? Veja este guia`,`Erros frequentes em ${s} e como revisar seu processo`,`Como simplificar tarefas relacionadas a ${s}`,`O que fazer quando ${s} parece complicado`],
-'Direto':[`Aprenda o básico de ${s}`,`Conheça nossas dicas sobre ${s}`,`Informações importantes sobre ${s}`,`Um guia prático de ${s}`,`Veja como organizar ${s}`]};
-return `Sugestões para ${place} — público: ${t}\n\n`+a[st].map((x,i)=>`${i+1}. ${x}`).join('\n')}},
-calendar:{title:'Calendário de conteúdo',desc:'Adicione publicações, filtre tarefas e acompanhe o que já foi feito. Os dados ficam neste navegador.',form:`<div class="formgrid">${field('Data','date','',false,'date')}${select('Canal','channel',['Instagram','TikTok','YouTube Shorts','Facebook','LinkedIn','Blog'])}${field('Tema da publicação','posttopic','Ex.: 3 dicas para começar')}${select('Formato','postformat',['Reels / vídeo curto','Carrossel','Stories','Imagem única','Artigo'])}</div>`,run:()=>{
-let date=v('date'),topic=v('posttopic');if(!date||!topic)return 'Preencha a data e o tema da publicação.';let tasks=getTasks();tasks.push({id:Date.now(),date,channel:v('channel'),topic,format:v('postformat'),done:false});saveTasks(tasks);renderTasks();updateStats();return 'Publicação adicionada ao seu calendário! Confira a lista abaixo.'}},
-product:{title:'Descrições de produtos',desc:'Apresente o produto com clareza, benefícios e informações importantes.',form:`<div class="formgrid">${field('Nome do produto','pname','Ex.: Guia de planejamento')}${field('Tipo de produto','ptype','Ex.: e-book, curso, acessório')}${field('Público','paud','Para quem foi pensado?')}${field('Principal benefício','benefit','Que necessidade atende?')}${area('Características e detalhes','pdetails','Conteúdo, materiais, formato, duração, condições etc.')}${area('Diferencial comprovável','pdiff','O que diferencia esta oferta? (opcional)')}</div>`,run:()=>{
-let n=v('pname'),ty=v('ptype'),b=v('benefit'),a=v('paud'),d=v('pdetails'),df=v('pdiff');if(!n||!b)return 'Informe o nome do produto e seu principal benefício.';
-return `${n}\n${ty?' '+ty:''}\n\nPARA QUEM É\n${a||'Para pessoas que se identificam com a proposta e desejam conhecer melhor o tema.'}\n\nSOBRE O PRODUTO\n${n} foi desenvolvido para apresentar uma opção relacionada a ${b.toLowerCase()}. ${d||'Consulte as informações completas para conhecer o conteúdo, o formato e as condições.'}\n\nBENEFÍCIO EM DESTAQUE\n${b}.\n${df?'\nDIFERENCIAL\n'+df+'\n':''}\nANTES DE DECIDIR\nConfira o que está incluído, o preço, as condições de acesso e as políticas aplicáveis. Escolha com base nas suas necessidades.`}},
-sales:{title:'Planejador de vendas',desc:'Defina uma meta, veja a referência diária e organize ações de divulgação.',form:`<div class="formgrid">${field('Produto ou serviço','sproduct','O que você oferece?')}${field('Meta de vendas no período','sgoal','Ex.: 12',false,'number')}${select('Período','period',['7 dias','15 dias','30 dias'])}${field('Canal principal','saleschannel','Ex.: Instagram')}${field('Preço por unidade (R$)','sprice','Ex.: 49,90',false,'number')}${area('Ações que você pode realizar','actions','Ex.: publicar demonstrações, responder dúvidas...')}</div>`,run:()=>{
-let p=v('sproduct'),g=Number(v('sgoal')),per=v('period'),c=v('saleschannel')||'seu canal principal',price=Number(v('sprice').replace(',','.')),a=v('actions');if(!p||!Number.isFinite(g)||g<1)return 'Informe o produto e uma meta válida (número maior que zero).';
-let days=Number(per.split(' ')[0]),daily=(g/days),money=Number.isFinite(price)&&price>0?`Receita bruta hipotética se a meta for atingida: ${fmtMoney(price*g)}. Não inclui taxas, custos, impostos ou reembolsos.\n`:'';return `PLANO DE AÇÃO — ${p}\n\nMETA\n${g} vendas em ${per}.\nReferência matemática: ${daily.toFixed(2).replace('.',',')} venda(s) por dia (média). Isso é uma meta, não uma previsão ou garantia.\n${money}\nROTINA SUGERIDA\n1. Explique claramente para quem o produto foi pensado.\n2. Publique conteúdo útil que responda dúvidas reais.\n3. Mostre demonstrações e informações verdadeiras sobre a oferta.\n4. Informe preço, condições e limitações com transparência.\n5. Acompanhe conversas, cliques e vendas efetivamente confirmadas.\n\nCANAL\n${c}\n\nAÇÕES INFORMADAS\n${a||'Escolha uma ação de divulgação realista para cada dia.'}\n\nREVISÃO\nAo final do período, compare os resultados com a meta e ajuste o plano. Não trate estimativas como vendas garantidas.`}},
-strategy:{title:'Estratégias de marketing',desc:'Monte um plano inicial com posicionamento, conteúdo, canais e métricas.',form:`<div class="formgrid">${field('Produto, serviço ou projeto','project','O que você divulga?')}${field('Público que deseja alcançar','market','Quem pode se interessar?')}${select('Objetivo principal','objective',['Aumentar reconhecimento','Atrair visitantes','Gerar contatos','Conseguir vendas','Fortalecer relacionamento'])}${select('Orçamento disponível','budget',['Sem orçamento','Baixo orçamento','Orçamento definido'])}${select('Canal prioritário','mainchannel',['Instagram','TikTok','YouTube','Facebook','LinkedIn','Blog / site','Ainda não definido'])}${area('Diferenciais e contexto','context','O que torna sua oferta útil? Que dúvidas o público tem?')}</div>`,run:()=>{
-let p=v('project'),m=v('market'),o=v('objective'),b=v('budget'),c=v('context'),ch=v('mainchannel');if(!p||!m)return 'Informe o projeto e o público.';
-let metric={'Aumentar reconhecimento':'alcance, visualizações e visitas ao perfil','Atrair visitantes':'cliques e visitas qualificadas','Gerar contatos':'mensagens e contatos com interesse real','Conseguir vendas':'pedidos e vendas confirmadas, além da taxa de conversão','Fortalecer relacionamento':'respostas, comentários, salvamentos e retorno do público'}[o];
-return `ESTRATÉGIA INICIAL — ${p}\n\n1. POSICIONAMENTO\nExplique em linguagem simples o que é ${p}, para quem foi pensado e qual necessidade atende.\nPúblico: ${m}.\nDiferenciais/contexto: ${c||'Defina os benefícios e características que podem ser comprovados.'}\n\n2. CONTEÚDO\n• Educativo: responda dúvidas frequentes do público.\n• Demonstração: mostre como funciona, com exemplos reais.\n• Confiança: apresente informações, limites e condições com clareza.\n• Relacionamento: faça perguntas e responda comentários.\n\n3. DISTRIBUIÇÃO\nCanal prioritário: ${ch}.\nOrçamento: ${b}. Comece com formatos que consiga manter; se investir em divulgação, defina um limite e acompanhe os resultados.\n\n4. OBJETIVO E MÉTRICAS\nObjetivo: ${o}.\nAcompanhe: ${metric}.\n\n5. CICLO DE MELHORIA\nPlaneje, publique, observe os dados, aprenda com as perguntas do público e ajuste o próximo conteúdo. Não há resultado garantido; teste e adapte.`}}
-};
-function v(id){return ($('#'+id)?.value||'').trim()}
-function getTasks(){try{let x=JSON.parse(localStorage.getItem('mp_tasks')||'[]');return Array.isArray(x)?x:[]}catch(e){return []}}
-function saveTasks(tasks){try{localStorage.setItem('mp_tasks',JSON.stringify(tasks))}catch(e){alert('Não foi possível salvar neste navegador. Verifique o espaço disponível ou as configurações de privacidade.')}}
-function fmtMoney(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
-function updateStats(){let a=getTasks();$('#statTotal').textContent=a.length;$('#statDone').textContent=a.filter(x=>x.done).length;$('#statPending').textContent=a.filter(x=>!x.done).length}
-let taskFilter='all';
+let current='home',taskFilter='all',editingId=null;
+function dashboard(){
+const tasks=getTasks(),upcoming=tasks.filter(x=>!x.done).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
+return `<div class="welcome-strip"><strong>Bem-vindo ao MarketingPro 2.1</strong><span>Seu espaço de criação e planejamento.</span></div><div class="toolhead"><div><h2>Visão geral</h2><p>Acompanhe seu planejamento e acesse suas ferramentas.</p></div><span class="pill">PAINEL</span></div><div class="dashboard-grid"><div class="dash-card"><h3>Publicações no calendário</h3><strong>${tasks.length}</strong><span>Total de itens planejados</span></div><div class="dash-card"><h3>Concluídas</h3><strong>${tasks.filter(x=>x.done).length}</strong><span>Itens marcados como concluídos</span></div></div><h3 style="font-size:14px;margin:22px 0 8px">Acesso rápido</h3><div class="quicklinks"><button data-go="caption">✍ Criar legenda</button><button data-go="ideas">▶ Ideias de vídeos</button><button data-go="calendar">▦ Abrir calendário</button><button data-go="strategy">◎ Criar estratégia</button></div><h3 style="font-size:14px;margin:22px 0 8px">Próximas publicações</h3><div class="tasklist">${upcoming.length?upcoming.map(x=>`<div class="task"><div><div class="taskname">${esc(x.topic)}</div><small>${esc(x.date)} • ${esc(x.channel)} • ${esc(x.format)}</small></div></div>`).join(''):'<div class="empty">Ainda não há publicações pendentes. Adicione uma no calendário.</div>'}</div><div class="notice">Os geradores usam modelos e regras locais. Eles não se conectam a uma IA externa e não garantem resultados de alcance ou vendas.</div>`;
+}
 function renderTasks(){
-let el=$('#tasklist');if(!el)return;let tasks=getTasks().sort((a,b)=>a.date.localeCompare(b.date));let shown=tasks.filter(t=>taskFilter==='all'||(taskFilter==='done'?t.done:!t.done));
-el.innerHTML=shown.length?shown.map(t=>`<div class="task ${t.done?'done':''}"><div><div class="taskname">${esc(t.topic)}</div><small>${esc(t.date)} • ${esc(t.channel)} • ${esc(t.format)}</small></div><div class="taskbuttons"><button type="button" data-task="toggle" data-id="${Number(t.id)}" aria-label="${t.done?'Marcar como pendente':'Marcar como concluída'}">${t.done?'↶ Reabrir':'✓ Concluir'}</button><button type="button" data-task="delete" data-id="${Number(t.id)}" aria-label="Excluir publicação">Excluir</button></div></div>`).join(''):'<div class="empty">Nenhuma publicação nesta visualização.</div>';
+const el=$('#tasklist');if(!el)return;
+const status=t=>t.status||(t.done?'Publicado':'Planejado');
+const tasks=getTasks().sort((a,b)=>(a.date+' '+(a.time||'')).localeCompare(b.date+' '+(b.time||'')));
+const shown=tasks.filter(t=>taskFilter==='all'||(taskFilter==='pending'?!t.done:taskFilter==='done'?t.done:status(t)===taskFilter));
+el.innerHTML=shown.length?shown.map(t=>`<div class="task ${t.done?'done':''}"><div><div class="taskname">${esc(t.topic)}</div><small>${esc(t.date)} ${esc(t.time||'')} • ${esc(t.channel)} • ${esc(t.format)} • ${esc(status(t))}${t.goal?' • '+esc(t.goal):''}</small></div><div class="taskbuttons"><button type="button" data-task="edit" data-id="${Number(t.id)}">Editar</button><button type="button" data-task="toggle" data-id="${Number(t.id)}">${t.done?'↶ Reabrir':'✓ Publicado'}</button><button type="button" data-task="delete" data-id="${Number(t.id)}">Excluir</button></div></div>`).join(''):'<div class="empty">Nenhuma publicação nesta visualização.</div>';
 }
 function openTool(key){
-current=key;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tool===key));
-let t=templates[key];$('#workspace').innerHTML=shell(t.title,t.desc,t.form,key==='calendar'?'Adicionar publicação':'Gerar resultado')+(key==='calendar'?`<div class="taskfilters"><button type="button" data-filter="all" class="active">Todas</button><button type="button" data-filter="pending">Pendentes</button><button type="button" data-filter="done">Concluídas</button></div><div class="tasklist" id="tasklist"></div>`:'');
-if(key==='calendar'){let d=new Date();$('#date').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;renderTasks()}
-$('#generate').onclick=()=>{let out=t.run();$('#resulttext').textContent=out;$('#result').classList.add('show');$('#result').scrollIntoView({behavior:'smooth',block:'nearest'});};
-$('#clear').onclick=()=>{document.querySelectorAll('#workspace input,#workspace textarea').forEach(x=>x.value='');$('#result').classList.remove('show');if(key==='calendar'){let d=new Date();$('#date').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}};
-$('#copy').onclick=async()=>{let text=$('#resulttext').textContent;try{await navigator.clipboard.writeText(text);$('#copy').textContent='Copiado!';setTimeout(()=>{let b=$('#copy');if(b)b.textContent='Copiar'},1600)}catch(e){let area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();try{document.execCommand('copy');$('#copy').textContent='Copiado!'}catch(err){alert('Não foi possível copiar automaticamente. Selecione o texto e copie.')}area.remove()}};
+current=key;editingId=null;taskFilter='all';document.querySelectorAll('.nav [data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===key));
+if(key==='home'){$('#workspace').innerHTML=dashboard();return}
+const t=tools[key];$('#workspace').innerHTML=shell(t.title,t.desc,t.form,key==='calendar'?'Adicionar publicação':'Gerar resultado')+(key==='calendar'?`<div class="taskfilters"><button class="filter active" type="button" data-filter="all">Todas</button><button class="filter" type="button" data-filter="pending">Pendentes</button><button class="filter" type="button" data-filter="done">Publicadas</button><button class="filter" type="button" data-filter="Em produção">Em produção</button><button class="filter" type="button" data-filter="Planejado">Planejadas</button></div><div class="tasklist" id="tasklist"></div>`:'');
+if(key==='calendar'){const d=new Date();$('#date').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;renderTasks()}
+$('#generate').addEventListener('click',()=>{const out=t.run();$('#resulttext').textContent=out;$('#result').classList.add('show');$('#result').scrollIntoView({behavior:'smooth',block:'nearest'});});
+$('#clear').addEventListener('click',()=>{document.querySelectorAll('#workspace input,#workspace textarea').forEach(x=>x.value='');document.querySelectorAll('#workspace select').forEach(x=>x.selectedIndex=0);$('#result').classList.remove('show');if(key==='calendar'){editingId=null;$('#generate').textContent='Adicionar publicação';const d=new Date();$('#date').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}});
+$('#copy').addEventListener('click',async()=>{const text=$('#resulttext').textContent;try{await navigator.clipboard.writeText(text);$('#copy').textContent='Copiado!'}catch(e){const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy');$('#copy').textContent='Copiado!'}catch(err){alert('Não foi possível copiar automaticamente. Selecione o texto e copie.')}a.remove()}setTimeout(()=>{const b=$('#copy');if(b)b.textContent='Copiar texto'},1600)});
 }
-let current='caption';
-$('#nav').addEventListener('click',e=>{let b=e.target.closest('button[data-tool]');if(b)openTool(b.dataset.tool)});
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b)openTool(b.dataset.tool)});
 $('#workspace').addEventListener('click',e=>{
-let filter=e.target.closest('button[data-filter]');if(filter){taskFilter=filter.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===filter));renderTasks();return}
-let action=e.target.closest('button[data-task]');if(!action)return;let id=Number(action.dataset.id),tasks=getTasks();
-if(action.dataset.task==='toggle')tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);
+const go=e.target.closest('[data-go]');if(go){openTool(go.dataset.go);return}
+const filter=e.target.closest('[data-filter]');if(filter){taskFilter=filter.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===filter));renderTasks();return}
+const action=e.target.closest('[data-task]');if(!action)return;const id=Number(action.dataset.id);let tasks=getTasks();
+if(action.dataset.task==='edit'){
+const t=tasks.find(x=>x.id===id);if(!t)return;editingId=id;
+const values={date:t.date,posttime:t.time||'',channel:t.channel,posttopic:t.topic,postformat:t.format,postgoal:t.goal||'',poststatus:t.status||(t.done?'Publicado':'Planejado')};
+Object.entries(values).forEach(([k,v])=>{const el=$('#'+k);if(el)el.value=v});$('#generate').textContent='Salvar alterações';$('#date').scrollIntoView({block:'center'});return;
+}
+if(action.dataset.task==='toggle')tasks=tasks.map(t=>t.id===id?{...t,done:!t.done,status:t.done?'Planejado':'Publicado'}:t);
 if(action.dataset.task==='delete'&&!confirm('Excluir esta publicação do calendário?'))return;
 if(action.dataset.task==='delete')tasks=tasks.filter(t=>t.id!==id);
 saveTasks(tasks);renderTasks();updateStats();
 });
-updateStats();openTool('caption');
+updateStats();openTool('home');
 </script>
 </body>
 </html>
